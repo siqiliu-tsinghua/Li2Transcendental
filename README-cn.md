@@ -2,7 +2,7 @@
 
 # 二重对数值与 Catalan 常数的超越性和代数独立性
 
-当 $`z`$ 是代数数时，二重对数 $`\operatorname{Li}_2(z)`$ 在什么条件下是超越数？多个二重对数值与 $`\pi`$、素数的对数、Catalan 常数之间，什么时候会出现多项式关系？
+当 $`z`$ 是代数数时，二重对数 $`\mathrm{Li}_2(z)`$ 在什么条件下是超越数？多个二重对数值与 $`\pi`$、素数的对数、Catalan 常数之间，什么时候会出现多项式关系？
 
 受 OpenAI 于 2026 年 12 月提出的[算术张量几何理论][atg]及其关于[周期之间代数关系的研究][periods]启发，Li2Transcendental 项目用 Lean 4 证明了二重对数在复代数点取超越值的充要条件，并给出了有理参数族的代数独立性判据。证明以 [OpenAI 的 Lean 库][oai]为基础，将二重对数值表示为周期，再研究哪些变换能保持这些周期之间的多项式关系。
 
@@ -12,7 +12,7 @@
 
 ```math
 \begin{gathered}
-L(z)=\operatorname{Li}_2(z)=\sum_{n=1}^{\infty}\frac{z^n}{n^2}\quad (\lvert z\rvert\le 1),\\[4pt]
+L(z)=\mathrm{Li}_2(z)=\sum_{n=1}^{\infty}\frac{z^n}{n^2}\quad (\lvert z\rvert\le 1),\\[4pt]
 G=\sum_{m=0}^{\infty}\frac{(-1)^m}{(2m+1)^2}.
 \end{gathered}
 ```
@@ -45,8 +45,8 @@ s(q)_{r,p}=v_r(q)v_p(1-q)-v_p(q)v_r(1-q).
 对任意有理数族 $`(q_j)_{j\in J}`$，所有 $`L(q_j)`$ 与 $`\pi`$、$`G`$ 及全体素数的对数[联合代数独立](Li2Project/Dilog/Rank.lean)，当且仅当向量族 $`s(q_j)`$ 在 $`\mathbb Q`$ 上线性无关。设 $`F`$ 为在 $`\overline{\mathbb Q}`$ 上由 $`\pi`$、$`G`$ 和全体素数的对数生成的域。添加这些二重对数值后，相对于 $`F`$ 的超越次数等于向量族的秩。
 
 ```math
-\operatorname{trdeg}_{F} F\bigl(L(q_j)\mid j\in J\bigr)
-=\dim_{\mathbb Q}\operatorname{span}_{\mathbb Q}\{s(q_j)\mid j\in J\}.
+\mathrm{trdeg}_{F}\,F\bigl(L(q_j)\mid j\in J\bigr)
+=\dim_{\mathbb Q}\mathrm{span}_{\mathbb Q}\{s(q_j)\mid j\in J\}.
 ```
 
 对于[单个有理参数](Li2Project/Dilog/SymbolZero.lean)，$`L(q)`$ 属于 $`F`$ 当且仅当 $`q\in\lbrace 0,1,-1,1/2,2\rbrace`$。在其余有理点上，$`L(q)`$ 在 $`F`$ 上超越。

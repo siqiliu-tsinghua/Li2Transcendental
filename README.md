@@ -2,7 +2,7 @@
 
 # Dilogarithm values and Catalan’s constant in Lean 4
 
-For which algebraic numbers $`z`$ is the dilogarithm $`\operatorname{Li}_2(z)`$ transcendental? When can several such values satisfy a polynomial relation involving $`\pi`$, logarithms of primes, or Catalan’s constant?
+For which algebraic numbers $`z`$ is the dilogarithm $`\mathrm{Li}_2(z)`$ transcendental? When can several such values satisfy a polynomial relation involving $`\pi`$, logarithms of primes, or Catalan’s constant?
 
 Inspired by OpenAI’s December 2026 work on [arithmetic tensor geometry][atg] and [algebraic relations among periods][periods], Li2Transcendental formalizes these questions in Lean 4. It classifies all algebraic arguments for which the dilogarithm is transcendental and gives an exact independence criterion for families of rational arguments. The proofs use the [OpenAI Lean library][oai] to express dilogarithms as periods and study how they can vary while preserving polynomial relations.
 
@@ -12,7 +12,7 @@ Write $`L`$ for the [dilogarithm](Li2Project/Analysis/Series.lean) and $`G`$ for
 
 ```math
 \begin{gathered}
-L(z)=\operatorname{Li}_2(z)=\sum_{n=1}^{\infty}\frac{z^n}{n^2}\quad (\lvert z\rvert\le 1),\\[4pt]
+L(z)=\mathrm{Li}_2(z)=\sum_{n=1}^{\infty}\frac{z^n}{n^2}\quad (\lvert z\rvert\le 1),\\[4pt]
 G=\sum_{m=0}^{\infty}\frac{(-1)^m}{(2m+1)^2}.
 \end{gathered}
 ```
@@ -45,8 +45,8 @@ s(q)_{r,p}=v_r(q)v_p(1-q)-v_p(q)v_r(1-q).
 For any family $`(q_j)_{j\in J}`$ of rational numbers, the values $`L(q_j)`$ together with $`\pi`$, $`G`$ and all prime logarithms are [algebraically independent](Li2Project/Dilog/Rank.lean) if and only if the vectors $`s(q_j)`$ are linearly independent over $`\mathbb Q`$. Let $`F`$ be the field generated over $`\overline{\mathbb Q}`$ by $`\pi`$, $`G`$ and all prime logarithms. The transcendence degree over $`F`$ after adjoining the dilogarithms is the rank of the family of vectors.
 
 ```math
-\operatorname{trdeg}_{F} F\bigl(L(q_j)\mid j\in J\bigr)
-=\dim_{\mathbb Q}\operatorname{span}_{\mathbb Q}\{s(q_j)\mid j\in J\}.
+\mathrm{trdeg}_{F}\,F\bigl(L(q_j)\mid j\in J\bigr)
+=\dim_{\mathbb Q}\mathrm{span}_{\mathbb Q}\{s(q_j)\mid j\in J\}.
 ```
 
 For a [single rational argument](Li2Project/Dilog/SymbolZero.lean), $`L(q)`$ belongs to $`F`$ if and only if $`q\in\lbrace 0,1,-1,1/2,2\rbrace`$. At every other rational argument, $`L(q)`$ is transcendental over $`F`$.
